@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquire — AZIT MANIKPURI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="enquire" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main Enquire Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-2xl flex flex-col gap-3xl">
+
+        <header class="flex flex-col gap-md border-b border-outline pb-xl">
+          <div class="flex items-baseline justify-between gap-md">
+            <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Index 04 / Bookings</span>
+            <span id="enquire-badge" class="font-mono text-mono-sm text-accent uppercase">2026 — 2027 Open</span>
+          </div>
+          <h1 id="enquire-title" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">Request Availability</h1>
+          <p id="enquire-subtitle" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+            We accept eighteen wedding commissions each year so every couple receives our complete focus from the first conversation to the final archival monograph. Share your dates and rasam schedule below—we reply personally within 48 hours.
+          </p>
+        </header>
+
+        <section aria-label="Enquiry form and availability" class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+          <div class="lg:col-span-7">
+            <form id="enquiry-form" class="flex flex-col gap-lg">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Couple Names</span>
+                  <input id="field-couple" name="couple" type="text" required placeholder="e.g. Diya &amp; Arjun" class="w-full bg-surface text-on-surface border border-outline-strong rounded-none px-md py-sm font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Email Address</span>
+                  <div class="relative flex items-center">
+                    <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-on-surface-muted text-title-md">mail</span>
+                    <input id="field-email" name="email" type="email" required placeholder="you@domain.com" inputmode="email" class="w-full bg-surface text-on-surface border border-outline-strong rounded-none pl-2xl pr-md py-sm font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-0">
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Wedding Dates</span>
+                  <input id="field-date" name="date" type="text" required placeholder="e.g. 14–16 February 2027" class="w-full bg-surface text-on-surface border border-outline-strong rounded-none px-md py-sm font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Venue &amp; City</span>
+                  <input id="field-venue" name="venue" type="text" required placeholder="e.g. Taj Lake Palace, Udaipur" class="w-full bg-surface text-on-surface border border-outline-strong rounded-none px-md py-sm font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-0">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Celebration Scope</span>
+                <select id="field-scope" name="scope" class="w-full bg-surface text-on-surface border border-outline-strong rounded-none px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+                  <option value="weekend">Full Celebration — Haldi, Mehendi, Sangeet &amp; Pheras (From ₹4,50,000)</option>
+                  <option value="single">Wedding Day — Baraat, Jaimala, Pheras &amp; Vidai (From ₹2,75,000)</option>
+                  <option value="intimate">Intimate Anand Karaj / Home Ceremony &amp; Silk Monograph</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Tell Us About Your Celebration</span>
+                <textarea id="field-notes" name="notes" rows="4" placeholder="Share guest count, setting, or what drew you to our work..." class="w-full bg-surface text-on-surface border border-outline-strong rounded-none px-md py-sm font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-0"></textarea>
+              </label>
+
+              <div class="pt-sm flex flex-wrap items-center gap-md">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 bg-primary text-on-primary px-xl py-md rounded-none border border-outline-strong font-label text-label-md uppercase tracking-widest transition-colors duration-state-change hover:bg-accent hover:border-accent">Send Enquiry</button>
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Reply within 48h</span>
+              </div>
+            </form>
+
+            <div id="enquiry-confirmation" hidden class="bg-surface-mat border border-outline-strong p-xl flex flex-col gap-md">
+              <div class="flex items-center gap-sm text-success">
+                <span class="material-symbols-outlined text-title-md">check_circle</span>
+                <span class="font-label text-label-md uppercase tracking-widest">Enquiry Received</span>
+              </div>
+              <h2 id="confirmation-heading" class="font-headline text-headline-md uppercase text-on-surface">Thank you for writing to us.</h2>
+              <p id="confirmation-detail" class="font-body text-body-md text-on-surface-muted">Azit Manikpuri will review your date and venue details and respond personally within 48 hours with our full commission guide and consultation times.</p>
+              <div class="pt-sm">
+                <button id="enquiry-reset" type="button" class="bg-surface text-on-surface px-lg py-sm rounded-none border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Send Another Enquiry</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-xl">
+            <div class="bg-surface-mat p-xl border border-outline rounded-none flex flex-col gap-lg">
+              <div class="flex items-center justify-between border-b border-dotted border-outline pb-sm">
+                <h2 class="font-headline text-headline-md uppercase text-on-surface-mat">2026 — 2027 Calendar</h2>
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase shrink-0">Updated</span>
+              </div>
+
+              <div id="enquire-calendar-list" class="flex flex-col border-t border-outline">
+                <div class="azit-cal-row"><span class="font-body text-body-md text-on-surface">Nov — Dec 2026 (Udaipur)</span><span class="azit-cal-badge">Booked</span></div>
+                <div class="azit-cal-row"><span class="font-body text-body-md text-on-surface">Jan — Feb 2027 (Jaipur &amp; Goa)</span><span class="azit-cal-badge">Booked</span></div>
+                <div class="azit-cal-row"><span class="font-body text-body-md text-on-surface">Mar — May 2027 (Mumbai)</span><span class="azit-cal-badge is-highlight">Available</span></div>
+                <div class="azit-cal-row"><span class="font-body text-body-md text-on-surface">Oct — Dec 2027 Season</span><span class="azit-cal-badge is-highlight">Available</span></div>
+              </div>
+            </div>
+
+            <div class="bg-surface p-xl border border-outline rounded-none flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md uppercase text-on-surface">Direct Studio</h3>
+              <div class="flex flex-col gap-xs">
+                <a id="enquire-email" href="mailto:studio@azitmanikpuri.com" class="font-mono text-mono-sm text-on-surface hover:text-accent uppercase">studio@azitmanikpuri.com</a>
+                <span id="enquire-phone" class="font-mono text-mono-sm text-on-surface-muted">+91 98204 11842</span>
+              </div>
+              <p id="enquire-note" class="font-body text-body-md text-on-surface-muted pt-sm border-t border-dotted border-outline">
+                Studio consultations in Mumbai, Jaipur, or via video call by appointment.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <div data-layout="footer"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/enquire.js"></script>
+</body>
+</html>

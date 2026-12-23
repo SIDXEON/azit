@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — AZIT MANIKPURI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="about" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main About Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-2xl flex flex-col gap-3xl">
+
+        <header class="flex flex-col gap-md border-b border-outline pb-xl">
+          <div class="flex items-baseline justify-between gap-md">
+            <span id="about-index-label" class="font-mono text-mono-sm text-on-surface-muted uppercase">Index 03 / The Studio</span>
+            <span id="about-est-label" class="font-mono text-mono-sm text-on-surface-muted uppercase">Season 2027</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">AZIT <span class="brand-cursive">Manikpuri</span></h1>
+          <p id="about-subtitle" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+            Architectural training, documentary instinct, and eighteen Indian wedding commissions each year.
+          </p>
+        </header>
+
+        <section aria-label="Photographer biography" class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-start">
+          <div class="lg:col-span-5 bg-surface-mat p-lg pb-xl border border-outline rounded-none flex flex-col gap-md">
+            <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container">
+              <img id="about-portrait-img" src="assets/images/studio-portrait.png" alt="Azit Manikpuri holding a medium-format film camera in the studio" class="w-full h-full object-cover object-top">
+            </div>
+            <div class="pt-sm border-t border-dotted border-outline flex items-baseline justify-between">
+              <span id="about-portrait-name" class="font-headline text-headline-md uppercase text-on-surface-mat">AZIT <span class="brand-cursive">Manikpuri</span></span>
+              <span id="about-portrait-role" class="font-mono text-mono-sm text-on-surface-muted uppercase">Principal</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-lg">
+            <h2 id="about-bio-heading" class="font-headline text-headline-lg uppercase tracking-wide text-on-surface">Observation Over Direction</h2>
+            <p id="about-bio-p1" class="font-body text-body-lg text-on-surface text-pretty max-w-prose">
+              Before establishing AZIT Manikpuri Studio for the 2027 season, Azit spent years studying heritage architecture and intimate human rituals across Rajasthan, Mumbai, and Goa. We never ask you to pause your emotions for the camera—capturing how morning light enters a haveli, how haldi, mehendi, and pheras unfold naturally, and the quiet bond between two families.
+            </p>
+            <p id="about-bio-p2" class="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+              Long after the music fades and the décor is packed away, these frames remain as your family’s living memory. Blending medium-format film and digital, we preserve Banarasi silk, marigold garlands, sindoor, and evening diya light with colour and dignity that stay true decades from now.
+            </p>
+            <div id="about-stats-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-lg pt-lg border-t border-outline"></div>
+          </div>
+        </section>
+
+        <section aria-label="Commissions" class="border-t border-outline pt-2xl flex flex-col gap-xl">
+          <div class="flex items-baseline justify-between">
+            <h2 class="font-headline text-headline-lg uppercase tracking-wide text-on-surface">Commissions</h2>
+            <span id="about-comm-period" class="font-mono text-mono-sm text-on-surface-muted uppercase">2026 — 2027</span>
+          </div>
+          <div id="about-comm-grid" class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch"></div>
+        </section>
+
+        <section aria-label="Frequently asked questions" class="border-t border-outline pt-2xl flex flex-col gap-lg max-w-3xl">
+          <h2 class="font-headline text-headline-lg uppercase tracking-wide text-on-surface">Studio Notes</h2>
+          <div id="about-faq-list" class="flex flex-col border-t border-outline"></div>
+        </section>
+
+      </main>
+
+      <div data-layout="footer"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/about.js"></script>
+</body>
+</html>

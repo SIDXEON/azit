@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stories — AZIT MANIKPURI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="stories" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main Stories Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-2xl flex flex-col gap-3xl">
+
+        <header class="flex flex-col gap-md border-b border-outline pb-xl">
+          <div class="flex items-baseline justify-between gap-md">
+            <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Index 02 / Full Celebrations</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted uppercase">2026 — 2027</span>
+          </div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">Wedding Stories</h1>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+            Every celebration has its own pulse. We photograph weddings as complete, breathing chapters—pairing heritage architecture with the unguarded intimacy of haldi, mehendi, sangeet, and pheras.
+          </p>
+        </header>
+
+        <section id="featured-story-section" aria-label="Featured story" class="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-start"></section>
+
+        <section aria-label="Story archive" class="border-t border-outline pt-2xl flex flex-col gap-xl">
+          <div class="flex items-baseline justify-between">
+            <h2 class="font-headline text-headline-lg uppercase tracking-wide text-on-surface">Archive Index</h2>
+            <span id="archive-stories-count" class="font-mono text-mono-sm text-on-surface-muted uppercase">04 Monographs</span>
+          </div>
+          <div id="stories-archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-xl items-stretch"></div>
+        </section>
+
+      </main>
+
+      <div data-layout="footer"></div>
+    </div>
+  </div>
+
+  <!-- Story Reader Dialog -->
+  <div id="story-modal" hidden role="dialog" aria-modal="true" aria-label="Couple story" class="fixed inset-0 z-50 bg-surface p-lg md:p-2xl flex flex-col gap-xl overflow-y-auto border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md">
+      <div class="flex flex-col gap-xs">
+        <span id="story-modal-meta" class="font-mono text-mono-sm text-on-surface-muted uppercase"></span>
+        <h2 id="story-modal-title" class="font-headline text-headline-lg uppercase text-on-surface"></h2>
+      </div>
+      <button id="story-modal-close" type="button" aria-label="Close story" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong rounded-none hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start max-w-5xl mx-auto w-full">
+      <div class="lg:col-span-7 bg-surface-mat p-lg border border-outline">
+        <img id="story-modal-img" src="" alt="" class="w-full h-auto object-cover">
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-lg">
+        <p id="story-modal-essay" class="font-body text-body-lg text-on-surface text-pretty"></p>
+        <a id="story-modal-enquire" href="enquire.html" class="inline-flex items-center justify-center bg-primary text-on-primary px-xl py-md rounded-none border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent transition-colors duration-state-change">
+          Request Similar Coverage
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/stories.js"></script>
+</body>
+</html>

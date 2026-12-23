@@ -1,0 +1,651 @@
+/* ==========================================================================
+   AZIT MANIKPURI — Editorial Theme, Motion & Lazy-Load System
+   Unified Warm Ivory (#FAF8F4), Deep Espresso (#161412) & Bronze (#7D5A3C)
+   ========================================================================== */
+
+:root {
+  --azit-surface: #FAF8F4;
+  --azit-surface-elevated: #FFFDF9;
+  --azit-surface-sidebar: #F5F2EC;
+  --azit-surface-mat: #F2EFE9;
+  --azit-surface-container: #EAE5DC;
+  --azit-ink: #161412;
+  --azit-ink-muted: #635D55;
+  --azit-accent: #7D5A3C;
+  --azit-accent-hover: #65472D;
+  --azit-burgundy: #6E1E2A;
+  --azit-outline: #DCD6CC;
+  --azit-outline-strong: #161412;
+
+  --azit-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --azit-ease-soft: cubic-bezier(0.25, 1, 0.5, 1);
+  --azit-shimmer-base: #EAE5DC;
+  --azit-shimmer-peak: #FAF8F4;
+}
+
+/* 1. Base Surfaces, Typography & Selection */
+html,
+body {
+  background-color: var(--azit-surface);
+  color: var(--azit-ink);
+  font-family: "Antic Didone", serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+main p,
+header p,
+.font-body {
+  font-family: "Antic Didone", serif;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.8em;
+}
+
+::selection {
+  background-color: var(--azit-accent);
+  color: var(--azit-surface);
+}
+
+.brand-cursive {
+  color: var(--azit-burgundy) !important;
+}
+
+/* 2. Sidebar, Mobile Header & Main Canvas */
+aside {
+  background-color: var(--azit-surface-sidebar) !important;
+  border-color: var(--azit-outline) !important;
+}
+
+body > div > header {
+  background-color: var(--azit-surface-sidebar) !important;
+  border-color: var(--azit-outline) !important;
+}
+
+aside nav a[aria-current="page"],
+#mobile-nav a[aria-current="page"] {
+  border-left-color: var(--azit-accent) !important;
+  color: var(--azit-ink) !important;
+}
+
+main {
+  background: radial-gradient(
+    ellipse 90% 420px at 50% 0%,
+    rgba(125, 90, 60, 0.045) 0%,
+    transparent 70%
+  );
+}
+
+/* 3. Compact Dark Espresso Footer & Social Icons */
+footer.azit-footer {
+  background-color: #161412 !important;
+  color: #FAF8F4 !important;
+  border-top: 2px solid #7D5A3C !important;
+}
+
+footer.azit-footer .brand-cursive {
+  color: #D8A48F !important;
+}
+
+footer.azit-footer .azit-footer-muted {
+  color: #AEA69B !important;
+}
+
+footer.azit-footer .azit-footer-label {
+  color: #C49A6C !important;
+}
+
+footer.azit-footer .azit-footer-divider {
+  border-color: #2E2924 !important;
+}
+
+footer.azit-footer a:not(.azit-social-btn) {
+  color: #E5DFD5;
+  transition: color 200ms var(--azit-ease-soft);
+}
+
+footer.azit-footer a:not(.azit-social-btn):hover {
+  color: #C49A6C;
+}
+
+.azit-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--azit-surface-elevated);
+  color: var(--azit-ink);
+  border: 1px solid var(--azit-outline);
+  transition:
+    border-color 220ms var(--azit-ease-soft),
+    color 220ms var(--azit-ease-soft),
+    background-color 220ms var(--azit-ease-soft),
+    transform 240ms var(--azit-ease-expo);
+}
+
+footer.azit-footer .azit-social-btn {
+  background-color: #1F1C19;
+  color: #FAF8F4;
+  border-color: #35302A;
+}
+
+footer.azit-footer .azit-social-btn:hover,
+footer.azit-footer .azit-social-btn:focus-visible {
+  background-color: #29241F;
+  color: #C49A6C;
+  border-color: #C49A6C;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* 4. Minimal Availability Calendar Rows */
+.azit-cal-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dotted var(--azit-outline);
+  transition: color 200ms var(--azit-ease-soft);
+}
+
+.azit-cal-row:hover {
+  color: var(--azit-accent);
+}
+
+.azit-cal-badge {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--azit-ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.azit-cal-badge.is-highlight {
+  color: var(--azit-accent);
+  font-weight: 500;
+}
+
+.azit-cal-badge.is-limited {
+  color: var(--azit-ink);
+}
+
+/* 5. Cards, Form Inputs & Buttons */
+#stories-archive-grid > article,
+#about-comm-grid > a {
+  transition:
+    border-color 280ms var(--azit-ease-soft),
+    background-color 280ms var(--azit-ease-soft),
+    transform 360ms var(--azit-ease-expo);
+}
+
+#stories-archive-grid > article:hover,
+#about-comm-grid > a:hover {
+  border-color: var(--azit-accent) !important;
+  background-color: var(--azit-surface-elevated);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+input[type="number"],
+textarea,
+select {
+  background-color: var(--azit-surface-elevated) !important;
+  border-color: var(--azit-outline-strong) !important;
+  color: var(--azit-ink) !important;
+  transition:
+    border-color 200ms var(--azit-ease-soft),
+    box-shadow 200ms var(--azit-ease-soft),
+    background-color 200ms var(--azit-ease-soft);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--azit-accent) !important;
+  box-shadow: 0 0 0 1px var(--azit-accent) !important;
+  background-color: #FFFFFF !important;
+  outline: none !important;
+}
+
+[data-component-variant="primary"],
+[data-component-variant="with-icon"],
+a.bg-primary,
+button.bg-primary {
+  position: relative;
+  background-color: var(--azit-ink) !important;
+  color: var(--azit-surface) !important;
+  border-color: var(--azit-ink) !important;
+  overflow: hidden;
+  transition:
+    background-color 260ms var(--azit-ease-soft),
+    border-color 260ms var(--azit-ease-soft),
+    color 260ms var(--azit-ease-soft),
+    transform 260ms var(--azit-ease-expo);
+}
+
+[data-component-variant="primary"]:hover,
+[data-component-variant="with-icon"]:hover,
+a.bg-primary:hover,
+button.bg-primary:hover {
+  background-color: var(--azit-accent) !important;
+  border-color: var(--azit-accent) !important;
+  color: var(--azit-surface) !important;
+  transform: translateY(-1px);
+}
+
+[data-component-variant="secondary"],
+a.border-outline-strong.bg-surface,
+button.border-outline-strong.bg-surface {
+  background-color: var(--azit-surface-elevated) !important;
+  color: var(--azit-ink) !important;
+  border-color: var(--azit-outline-strong) !important;
+  transition:
+    background-color 260ms var(--azit-ease-soft),
+    border-color 260ms var(--azit-ease-soft),
+    color 260ms var(--azit-ease-soft),
+    transform 260ms var(--azit-ease-expo);
+}
+
+[data-component-variant="secondary"]:hover,
+a.border-outline-strong.bg-surface:hover,
+button.border-outline-strong.bg-surface:hover {
+  background-color: var(--azit-surface-mat) !important;
+  border-color: var(--azit-accent) !important;
+  color: var(--azit-accent) !important;
+  transform: translateY(-1px);
+}
+
+[data-component-type="button"] {
+  transition:
+    background-color 220ms var(--azit-ease-soft),
+    border-color 220ms var(--azit-ease-soft),
+    color 220ms var(--azit-ease-soft),
+    transform 220ms var(--azit-ease-expo);
+}
+
+[data-component-type="button"]:active {
+  transform: scale(0.985);
+}
+
+[data-component-type="button"] .material-symbols-outlined {
+  transition: transform 280ms var(--azit-ease-expo);
+}
+
+[data-component-type="button"]:hover .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+/* 6. Tactile Animated 3-Line Hamburger & Drawer */
+#mobile-menu-toggle {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 220ms var(--azit-ease-soft),
+    border-color 220ms var(--azit-ease-soft),
+    transform 240ms var(--azit-ease-expo);
+}
+
+#mobile-menu-toggle:active,
+#mobile-menu-toggle.is-tapped {
+  transform: scale(0.92);
+  border-color: var(--azit-accent) !important;
+  background-color: var(--azit-surface-mat) !important;
+}
+
+#mobile-menu-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(125, 90, 60, 0.22) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  transition: opacity 320ms var(--azit-ease-soft), transform 360ms var(--azit-ease-expo);
+}
+
+#mobile-menu-toggle.is-tapped::after {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+.azit-burger {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.azit-burger-line {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--azit-ink);
+  transform-origin: center;
+  transition:
+    transform 340ms var(--azit-ease-expo),
+    opacity 200ms var(--azit-ease-soft),
+    width 240ms var(--azit-ease-expo),
+    background-color 200ms var(--azit-ease-soft);
+}
+
+.azit-burger-line:nth-child(2) {
+  width: 72%;
+  margin-left: auto;
+}
+
+#mobile-menu-toggle:hover .azit-burger-line:nth-child(2) {
+  width: 100%;
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .azit-burger-line {
+  background-color: var(--azit-accent);
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .azit-burger-line:nth-child(1) {
+  transform: translateY(6.25px) rotate(45deg);
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .azit-burger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+#mobile-menu-toggle[aria-expanded="true"] .azit-burger-line:nth-child(3) {
+  transform: translateY(-6.25px) rotate(-45deg);
+}
+
+#mobile-nav:not([hidden]) {
+  animation: azit-drawer-in 320ms var(--azit-ease-expo) forwards;
+}
+
+@keyframes azit-drawer-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 7. Scroll Progress, Text Reveals & Hairline Rules */
+#azit-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--azit-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
+.azit-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.azit-word-inner {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 820ms var(--azit-ease-expo),
+    opacity 600ms var(--azit-ease-soft);
+  transition-delay: var(--azit-word-delay, 0ms);
+}
+
+.azit-revealed .azit-word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.azit-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  will-change: transform, opacity;
+  transition:
+    opacity 700ms var(--azit-ease-soft),
+    transform 800ms var(--azit-ease-expo);
+  transition-delay: var(--azit-delay, 0ms);
+}
+
+.azit-reveal.azit-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.azit-rule-reveal {
+  position: relative;
+}
+
+.azit-rule-reveal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--azit-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0.14;
+  transition: transform 950ms var(--azit-ease-expo);
+  pointer-events: none;
+}
+
+.azit-rule-reveal.azit-revealed::after {
+  transform: scaleX(1);
+}
+
+/* 8. Lazy-Load Shimmer, Clip-Path Curtain & Parallax Plates */
+.azit-img-frame {
+  position: relative;
+  background-color: var(--azit-shimmer-base);
+}
+
+.azit-img-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    var(--azit-shimmer-peak) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: azit-shimmer 1.6s infinite linear;
+  opacity: 1;
+  transition: opacity 450ms var(--azit-ease-soft);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.azit-img-frame.azit-img-loaded::before {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes azit-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+img.azit-lazy-img {
+  opacity: 0;
+  clip-path: inset(10% 0 0 0);
+  transform: scale(1.06);
+  will-change: opacity, transform, clip-path;
+  transition:
+    opacity 800ms var(--azit-ease-soft),
+    clip-path 950ms var(--azit-ease-expo),
+    transform 1150ms var(--azit-ease-expo);
+}
+
+img.azit-lazy-img.azit-img-ready {
+  opacity: 1;
+  clip-path: inset(0% 0 0 0);
+  transform: scale(1) translateY(var(--azit-parallax-y, 0px));
+}
+
+.group:hover img.azit-lazy-img.azit-img-ready {
+  transform: scale(1.02) translateY(var(--azit-parallax-y, 0px));
+  transition: transform 450ms cubic-bezier(0.2, 0, 0, 1), opacity 800ms var(--azit-ease-soft);
+}
+
+/* 9. Refined Link Underline Sweep */
+.azit-link-sweep {
+  position: relative;
+  display: inline-block;
+  text-decoration: none !important;
+}
+
+.azit-link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms var(--azit-ease-expo);
+}
+
+.azit-link-sweep:hover::after,
+.azit-link-sweep:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* 10. Shutter Reveal, Analog Grain, Page Veil, Frame Pill & Modals */
+#azit-shutter-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+}
+
+.azit-shutter-blade {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5vh;
+  background-color: #161412;
+  transition: transform 340ms var(--azit-ease-expo);
+  will-change: transform;
+}
+
+.azit-shutter-top { top: 0; transform: translateY(0%); }
+.azit-shutter-bottom { bottom: 0; transform: translateY(0%); }
+#azit-shutter-reveal.is-opening .azit-shutter-top { transform: translateY(-102%); }
+#azit-shutter-reveal.is-opening .azit-shutter-bottom { transform: translateY(102%); }
+
+#azit-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: azit-grain-shift 6s steps(6) infinite;
+}
+
+@keyframes azit-grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); }
+  60% { transform: translate(-1%, -1%); }
+  80% { transform: translate(2%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+#azit-page-veil {
+  position: fixed;
+  inset: 0;
+  background-color: #FAF8F4;
+  z-index: 110;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--azit-ease-soft);
+}
+
+#azit-page-veil.is-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#azit-frame-pill {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  padding: 6px 12px;
+  background-color: rgba(250, 248, 244, 0.92);
+  border: 1px solid #DCD6CC;
+  color: #161412;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 240ms ease, transform 240ms var(--azit-ease-expo);
+}
+
+#azit-frame-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#lightbox:not([hidden]),
+#collage-lightbox:not([hidden]),
+#story-modal:not([hidden]),
+#ig-story-modal:not([hidden]) {
+  animation: azit-modal-in 320ms var(--azit-ease-expo) forwards;
+}
+
+@keyframes azit-modal-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 11. Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #azit-scroll-progress,
+  #azit-grain {
+    display: none !important;
+  }
+  .azit-reveal,
+  .azit-word-inner,
+  img.azit-lazy-img {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .azit-img-frame::before {
+    display: none !important;
+  }
+  .azit-rule-reveal::after {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+}

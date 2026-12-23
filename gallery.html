@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — AZIT MANIKPURI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="gallery" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main Gallery Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-xl flex flex-col gap-xl">
+
+        <section aria-label="Rasam story highlights" class="border-b border-outline pb-lg flex flex-col gap-sm">
+          <div class="flex items-baseline justify-between">
+            <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Highlights — Rasam &amp; Moments</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted uppercase">2026 — 2027</span>
+          </div>
+          <div id="highlights-bar" class="flex items-start gap-lg overflow-x-auto no-scrollbar pt-xs"></div>
+        </section>
+
+        <section aria-label="Swipe photo gallery" class="flex flex-col gap-md flex-1">
+          <div class="flex items-baseline justify-between gap-md">
+            <div class="flex flex-col gap-xs min-w-0">
+              <h1 id="swipe-title" class="font-headline text-headline-md md:text-headline-lg uppercase text-on-surface truncate">Courtyard Walk</h1>
+              <span id="swipe-location" class="font-body text-body-md text-on-surface-muted truncate">City Palace, Udaipur</span>
+            </div>
+            <span id="swipe-counter" class="font-mono text-mono-sm text-on-surface-muted uppercase tabular-nums shrink-0">01 / 20</span>
+          </div>
+
+          <div id="swipe-viewport" class="w-full overflow-x-auto snap-x snap-mandatory no-scrollbar bg-surface-container select-none cursor-grab active:cursor-grabbing flex" style="-webkit-overflow-scrolling: touch;"></div>
+
+          <div class="flex flex-col gap-sm pt-xs">
+            <div class="flex items-center justify-between">
+              <span id="swipe-meta" class="font-mono text-mono-sm text-on-surface-muted uppercase"></span>
+              <span class="font-mono text-[11px] text-on-surface-muted uppercase">Swipe left or right</span>
+            </div>
+            <div id="swipe-thumbs" class="flex items-center gap-xs overflow-x-auto no-scrollbar py-xs"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <div data-layout="footer"></div>
+    </div>
+  </div>
+
+  <!-- IG Story Modal -->
+  <div id="ig-story-modal" hidden role="dialog" aria-modal="true" aria-label="Story highlight viewer" class="fixed inset-0 z-50 bg-primary text-on-primary flex flex-col justify-between p-md md:p-xl">
+    <div class="max-w-lg w-full mx-auto flex flex-col gap-md">
+      <div id="ig-progress-bars" class="flex gap-xs w-full"></div>
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <img id="ig-avatar" src="" alt="" class="w-9 h-9 object-cover" style="border-radius:9999px;">
+          <div class="flex flex-col">
+            <span id="ig-title" class="font-label text-label-md uppercase tracking-widest text-on-primary"></span>
+            <span class="font-mono text-[10px] text-outline uppercase">AZIT MANIKPURI</span>
+          </div>
+        </div>
+        <button id="ig-close" type="button" aria-label="Close story" class="inline-flex items-center justify-center w-10 h-10 text-on-primary border border-outline/40 hover:bg-accent transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+    </div>
+    <div class="relative flex-1 flex items-center justify-center max-w-lg w-full mx-auto my-md overflow-hidden">
+      <img id="ig-img" src="" alt="" class="max-h-[72vh] w-full object-contain select-none">
+      <button id="ig-tap-prev" type="button" aria-label="Previous slide" class="absolute inset-y-0 left-0 w-1/3 cursor-pointer bg-transparent"></button>
+      <button id="ig-tap-next" type="button" aria-label="Next slide" class="absolute inset-y-0 right-0 w-2/3 cursor-pointer bg-transparent"></button>
+    </div>
+    <div class="max-w-lg w-full mx-auto text-center pb-sm">
+      <p id="ig-caption" class="font-body text-body-md text-on-primary/90"></p>
+    </div>
+  </div>
+
+  <!-- Full-Screen Zoom Lightbox -->
+  <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full screen view" class="fixed inset-0 z-50 bg-surface p-lg md:p-2xl flex flex-col justify-between border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md gap-md">
+      <div class="flex flex-col gap-xs min-w-0">
+        <span id="lightbox-meta" class="font-mono text-mono-sm text-on-surface-muted uppercase"></span>
+        <h2 id="lightbox-title" class="font-headline text-headline-md uppercase text-on-surface truncate"></h2>
+      </div>
+      <div class="flex items-center gap-sm shrink-0">
+        <button id="lightbox-prev" type="button" aria-label="Previous image" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary"><span class="material-symbols-outlined text-title-md">arrow_back</span></button>
+        <button id="lightbox-next" type="button" aria-label="Next image" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary"><span class="material-symbols-outlined text-title-md">arrow_forward</span></button>
+        <button id="lightbox-close" type="button" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="flex-1 flex items-center justify-center py-lg overflow-hidden">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto object-contain">
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/gallery.js"></script>
+</body>
+</html>

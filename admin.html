@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Admin — AZIT MANIKPURI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="admin" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main Admin Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-2xl flex flex-col gap-2xl">
+
+        <!-- Header -->
+        <header class="flex flex-col gap-md border-b border-outline pb-xl">
+          <div class="flex flex-wrap items-baseline justify-between gap-md">
+            <span class="font-mono text-mono-sm text-accent uppercase">Studio CMS &amp; Analytics / 2026–2027</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Auto-Synced</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-lg">
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">Studio Admin</h1>
+            <a href="home.html" class="inline-flex items-center gap-xs bg-surface text-on-surface px-md py-sm border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat transition-colors duration-state-change self-start sm:self-auto">
+              <span>View Live Site</span>
+              <span class="material-symbols-outlined text-title-md">open_in_new</span>
+            </a>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted max-w-prose">
+            Har page ka alag control section hai — yahan se aap Home, Gallery, Stories, About, Enquire, Calendar, aur live Analytics sab manage kar sakte hain.
+          </p>
+        </header>
+
+        <!-- Page-by-Page Navigation Tabs -->
+        <div role="tablist" aria-label="Admin page sections" class="flex flex-wrap items-center gap-lg border-b border-outline">
+          <button role="tab" type="button" data-admin-tab="analytics" aria-selected="true" class="admin-tab pb-md border-b-2 border-outline-strong text-on-surface font-label text-label-md uppercase tracking-widest">
+            Analytics
+          </button>
+          <button role="tab" type="button" data-admin-tab="home" aria-selected="false" class="admin-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md uppercase tracking-widest">
+            Home Page
+          </button>
+          <button role="tab" type="button" data-admin-tab="gallery" aria-selected="false" class="admin-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md uppercase tracking-widest">
+            Gallery (<span id="tab-gallery-count">07</span>)
+          </button>
+          <button role="tab" type="button" data-admin-tab="stories" aria-selected="false" class="admin-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md uppercase tracking-widest">
+            Stories (<span id="tab-stories-count">05</span>)
+          </button>
+          <button role="tab" type="button" data-admin-tab="about" aria-selected="false" class="admin-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md uppercase tracking-widest">
+            About Page
+          </button>
+          <button role="tab" type="button" data-admin-tab="enquire" aria-selected="false" class="admin-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md uppercase tracking-widest">
+            Enquire &amp; Inbox (<span id="tab-enquiries-count">0</span>)
+          </button>
+          <button role="tab" type="button" data-admin-tab="backup" aria-selected="false" class="admin-tab pb-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md uppercase tracking-widest">
+            Backup
+          </button>
+        </div>
+
+        <!-- TAB 1: ANALYTICS & OVERVIEW -->
+        <section id="panel-analytics" class="admin-panel flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Studio Analytics</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Live visitor engagement across pages, wedding stories, Gallery Photos, and enquiries.</p>
+            </div>
+            <button id="reset-analytics-btn" type="button" class="bg-surface text-on-surface px-md py-sm border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">
+              Reset Counters
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-lg">
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Total Page Views</span>
+              <span id="kpi-views" class="font-display text-display-md text-on-surface tabular-nums">0</span>
+            </div>
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Gallery Photos</span>
+              <span id="kpi-plates" class="font-display text-display-md text-on-surface tabular-nums">07</span>
+            </div>
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Wedding Stories</span>
+              <span id="kpi-stories" class="font-display text-display-md text-on-surface tabular-nums">05</span>
+            </div>
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-accent uppercase">Enquiries Received</span>
+              <span id="kpi-enquiries" class="font-display text-display-md text-on-surface tabular-nums">0</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md uppercase text-on-surface border-b border-dotted border-outline pb-sm">Traffic by Page</h3>
+              <div id="analytics-pages" class="flex flex-col gap-sm"></div>
+            </div>
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md uppercase text-on-surface border-b border-dotted border-outline pb-sm">Top Stories Read</h3>
+              <div id="analytics-stories" class="flex flex-col gap-sm"></div>
+            </div>
+            <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+              <h3 class="font-headline text-headline-md uppercase text-on-surface border-b border-dotted border-outline pb-sm">Top Gallery Photos</h3>
+              <div id="analytics-plates" class="flex flex-col gap-sm"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: HOME PAGE MANAGER -->
+        <section id="panel-home" hidden class="admin-panel flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Home Page Control</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Edit Home intro text, exhibition frames, and the 2026–2027 booking calendar.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="home.html" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Preview Home →</a>
+              <button id="save-home-btn" type="button" class="bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save Home Page</button>
+            </div>
+          </div>
+
+          <!-- Home Header Text -->
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Hero Header &amp; Buttons</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Eyebrow Label</span>
+                <input id="hh-eyebrow" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Main Display Title</span>
+                <input id="hh-title" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+            </div>
+            <label class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Intro Description</span>
+              <textarea id="hh-subtitle" rows="2" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0"></textarea>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Primary Button</span>
+                <input id="hh-btn1" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Secondary Button</span>
+                <input id="hh-btn2" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+            </div>
+          </div>
+
+          <!-- Home 5 Frames -->
+          <div class="flex flex-col gap-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Home Exhibition Frames (5 Photos)</span>
+            <div id="frames-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-xl items-stretch"></div>
+          </div>
+
+          <!-- 2026-2027 Booking Calendar (Synced to Home & Enquire) -->
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <span class="font-label text-label-md uppercase tracking-widest text-on-surface">2026 — 2027 Booking Calendar</span>
+                <p class="font-body text-body-md text-on-surface-muted">Updates both Home and Enquire pages automatically. Use “Booked” or “Available”.</p>
+              </div>
+              <button id="add-calendar-btn" type="button" class="bg-primary text-on-primary px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">+ Add Row</button>
+            </div>
+            <div id="calendar-list" class="flex flex-col gap-sm"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: GALLERY PAGE MANAGER -->
+        <section id="panel-gallery" hidden class="admin-panel flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Gallery Page Control</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Manage Instagram-style Story Highlights and all Exhibition Gallery Photos.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="gallery.html" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Preview Gallery →</a>
+              <button id="add-plate-btn" type="button" class="inline-flex items-center gap-xs bg-primary text-on-primary px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">
+                <span class="material-symbols-outlined text-title-md">add</span>
+                <span>Add New Photo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Instagram Story Highlights Manager -->
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div>
+                <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Instagram Story Highlights (Circles)</span>
+                <p class="font-body text-body-md text-on-surface-muted">Add or edit circular story highlights shown at the top of Gallery.</p>
+              </div>
+              <button id="add-hl-btn" type="button" class="bg-primary text-on-primary px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">+ Add Highlight</button>
+            </div>
+            <div id="admin-highlights-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md"></div>
+          </div>
+
+          <div id="admin-gallery-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-xl items-stretch"></div>
+        </section>
+
+        <!-- TAB 4: STORIES PAGE MANAGER -->
+        <section id="panel-stories" hidden class="admin-panel flex flex-col gap-xl">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Stories Page Control</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Update couple stories, dates, locations, or manage each story's borderless collage.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="stories.html" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Preview Stories →</a>
+              <button id="add-story-btn" type="button" class="inline-flex items-center gap-xs bg-primary text-on-primary px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">
+                <span class="material-symbols-outlined text-title-md">add</span>
+                <span>Add New Story</span>
+              </button>
+            </div>
+          </div>
+          <div id="admin-stories-list" class="flex flex-col gap-lg"></div>
+        </section>
+
+        <!-- TAB 5: ABOUT PAGE MANAGER -->
+        <section id="panel-about" hidden class="admin-panel flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">About Page Control</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Edit studio portrait, biography, stats, commission packages (₹), and Studio Notes FAQs.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="about.html" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Preview About →</a>
+              <button id="save-about-btn" type="button" class="bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save About Page</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+            <div class="lg:col-span-4 bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+              <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Studio Portrait</span>
+              <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container border border-outline">
+                <img id="ab-portrait-img" src="" alt="" class="w-full h-full object-cover object-top">
+              </div>
+              <button id="ab-portrait-btn" type="button" class="w-full bg-surface text-on-surface py-sm px-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">Change Portrait Image</button>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Name</span>
+                <input id="ab-portrait-name" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Role</span>
+                <input id="ab-portrait-role" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+            </div>
+
+            <div class="lg:col-span-8 bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+              <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Header &amp; Biography</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Index Label</span>
+                  <input id="ab-index-label" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Launch / Est. Label</span>
+                  <input id="ab-est-label" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+                </label>
+              </div>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Page Subtitle</span>
+                <input id="ab-subtitle" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Biography Heading</span>
+                <input id="ab-bio-heading" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Biography Paragraph 1</span>
+                <textarea id="ab-bio-p1" rows="3" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0"></textarea>
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Biography Paragraph 2</span>
+                <textarea id="ab-bio-p2" rows="3" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Studio Highlights (3 Metrics)</span>
+            <div id="ab-stats-list" class="grid grid-cols-1 md:grid-cols-3 gap-md"></div>
+          </div>
+
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-wrap items-center gap-md">
+                <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Commissions / Packages</span>
+                <input id="ab-comm-period" type="text" class="bg-surface border border-outline-strong px-sm py-xs font-mono text-mono-sm focus:border-accent focus:ring-0">
+              </div>
+              <button id="ab-add-comm" type="button" class="bg-primary text-on-primary px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">+ Add Package</button>
+            </div>
+            <div id="ab-comm-list" class="grid grid-cols-1 md:grid-cols-3 gap-md"></div>
+          </div>
+
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Studio Notes (FAQs)</span>
+              <button id="ab-add-faq" type="button" class="bg-primary text-on-primary px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">+ Add FAQ</button>
+            </div>
+            <div id="ab-faq-list" class="flex flex-col gap-md"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: ENQUIRE PAGE & INBOX -->
+        <section id="panel-enquire" hidden class="admin-panel flex flex-col gap-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div>
+              <h2 class="font-headline text-headline-lg uppercase text-on-surface">Enquire Page &amp; Client Inbox</h2>
+              <p class="font-body text-body-md text-on-surface-muted">Update studio contact info and review submitted wedding enquiries.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <a href="enquire.html" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Preview Enquire →</a>
+              <button id="save-enquire-btn" type="button" class="bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save Enquire Settings</button>
+            </div>
+          </div>
+
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Page Header &amp; Direct Contact</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Page Title</span>
+                <input id="eq-title" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Status Badge</span>
+                <input id="eq-badge" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+            </div>
+            <label class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Subtitle</span>
+              <textarea id="eq-subtitle" rows="2" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0"></textarea>
+            </label>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Studio Email</span>
+                <input id="eq-email" type="email" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Phone / WhatsApp</span>
+                <input id="eq-phone" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Consultation Note</span>
+                <input id="eq-note" type="text" class="bg-surface border border-outline-strong px-md py-xs font-body text-body-md focus:border-accent focus:ring-0">
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-surface-mat border border-outline p-lg flex flex-col gap-md">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Submitted Wedding Enquiries</span>
+            <div id="enquiries-inbox" class="flex flex-col gap-md"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: BACKUP & RESET -->
+        <section id="panel-backup" hidden class="admin-panel flex flex-col gap-xl max-w-2xl">
+          <div class="bg-surface-mat border border-outline p-xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md uppercase text-on-surface">Export / Import Archive</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Download your entire studio configuration (Home, Gallery, Stories, About, Enquire, Calendar &amp; uploaded photos) as a JSON file, or restore from a saved backup.</p>
+            <div class="flex flex-wrap gap-md pt-sm">
+              <button id="export-json-btn" type="button" class="bg-primary text-on-primary px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Export JSON Backup</button>
+              <label class="cursor-pointer bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-container">
+                <span>Import JSON</span>
+                <input id="import-json-input" type="file" accept="application/json,.json" class="sr-only">
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-error p-xl flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md uppercase text-error">Reset to Default Prototype</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Restore all pages back to the original AZIT MANIKPURI 2026–2027 Indian Wedding defaults.</p>
+            <div>
+              <button id="reset-all-btn" type="button" class="bg-error text-on-error px-lg py-md border border-error font-label text-label-md uppercase tracking-widest hover:opacity-90">Reset All Data</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MEDIA PICKER MODAL -->
+  <div id="media-modal" hidden role="dialog" aria-modal="true" aria-label="Choose image" class="fixed inset-0 z-50 bg-surface p-lg md:p-2xl flex flex-col gap-lg overflow-y-auto border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md gap-md">
+      <div>
+        <span class="font-mono text-mono-sm text-on-surface-muted uppercase">Studio Media Library</span>
+        <h2 class="font-headline text-headline-md uppercase text-on-surface">Select or Upload Image</h2>
+      </div>
+      <button id="media-modal-close" type="button" aria-label="Close media picker" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg bg-surface-mat p-lg border border-outline">
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Upload From Device</span>
+        <input id="media-upload-input" type="file" accept="image/*" class="w-full text-body-md file:mr-md file:py-sm file:px-md file:border file:border-outline-strong file:bg-primary file:text-on-primary file:font-label file:text-label-md file:uppercase file:tracking-widest cursor-pointer">
+        <span class="font-mono text-mono-sm text-on-surface-muted">Auto-optimized for browser storage</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Or Paste Image URL</span>
+        <div class="flex gap-sm">
+          <input id="media-url-input" type="url" placeholder="https://..." class="flex-1 bg-surface text-on-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          <button id="media-url-apply" type="button" class="bg-primary text-on-primary px-lg py-sm border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Use URL</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-md">
+      <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Existing Studio Archive</span>
+      <div id="media-library-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-md"></div>
+    </div>
+  </div>
+
+  <!-- PLATE EDITOR MODAL -->
+  <div id="plate-modal" hidden role="dialog" aria-modal="true" aria-label="Edit gallery plate" class="fixed inset-0 z-40 bg-surface p-lg md:p-2xl flex flex-col gap-lg overflow-y-auto border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md">
+      <h2 id="plate-modal-heading" class="font-headline text-headline-lg uppercase text-on-surface">Edit Photo</h2>
+      <button id="plate-modal-close" type="button" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+
+    <form id="plate-form" class="grid grid-cols-1 lg:grid-cols-12 gap-xl max-w-5xl">
+      <div class="lg:col-span-5 bg-surface-mat p-lg border border-outline flex flex-col gap-md">
+        <div class="aspect-[3/4] w-full overflow-hidden bg-surface-container">
+          <img id="plate-form-preview" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <button id="plate-choose-img" type="button" class="w-full bg-surface text-on-surface py-sm px-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">Choose Image</button>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Photo Title</span>
+            <input id="pf-title" type="text" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Photo Number</span>
+            <input id="pf-number" type="text" required placeholder="Photo 08" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md uppercase tracking-widest">Lightbox Full Title</span>
+          <input id="pf-lightbox-title" type="text" required placeholder="Couple — Photo Title" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Category</span>
+            <select id="pf-category" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+              <option value="ceremonies">Rasam &amp; Pheras</option>
+              <option value="portraits">Portraits</option>
+              <option value="details">Details</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Frame Aspect</span>
+            <select id="pf-aspect" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+              <option value="3/4">Portrait (3:4)</option>
+              <option value="4/3">Landscape (4:3)</option>
+              <option value="square">Square (1:1)</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md uppercase tracking-widest">Location</span>
+          <input id="pf-location" type="text" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md uppercase tracking-widest">Archival Meta</span>
+          <input id="pf-meta" type="text" required placeholder="08 / UDAIPUR / 35MM FILM" class="bg-surface border border-outline-strong px-md py-sm font-mono text-mono-sm focus:border-accent focus:ring-0">
+        </label>
+        <div class="pt-md flex items-center gap-md">
+          <button type="submit" class="bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save Photo</button>
+          <button id="plate-form-cancel" type="button" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- STORY EDITOR MODAL -->
+  <div id="story-modal" hidden role="dialog" aria-modal="true" aria-label="Edit story" class="fixed inset-0 z-40 bg-surface p-lg md:p-2xl flex flex-col gap-lg overflow-y-auto border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md">
+      <h2 id="story-modal-heading" class="font-headline text-headline-lg uppercase text-on-surface">Edit Story</h2>
+      <button id="story-modal-close" type="button" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+
+    <form id="story-form" class="grid grid-cols-1 lg:grid-cols-12 gap-xl max-w-5xl">
+      <div class="lg:col-span-5 bg-surface-mat p-lg border border-outline flex flex-col gap-md">
+        <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+          <img id="story-form-preview" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <button id="story-choose-img" type="button" class="w-full bg-surface text-on-surface py-sm px-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">Choose Cover Image</button>
+        <label class="flex items-center gap-sm pt-sm cursor-pointer">
+          <input id="sf-featured" type="checkbox" class="border-outline-strong text-accent focus:ring-0">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Set as Featured Story</span>
+        </label>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Couple Name</span>
+            <input id="sf-couple" type="text" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">City / Year</span>
+            <input id="sf-city" type="text" required placeholder="Jaipur, 2027" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Date</span>
+            <input id="sf-date" type="text" required placeholder="22 Jan 2027" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Location</span>
+            <input id="sf-location" type="text" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Plates Count</span>
+            <input id="sf-plates" type="text" required placeholder="64 Photos" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md uppercase tracking-widest">Card Summary</span>
+          <textarea id="sf-summary" rows="2" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0"></textarea>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md uppercase tracking-widest">Couple Story (How They Met &amp; Portrayal)</span>
+          <textarea id="sf-essay" rows="4" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0"></textarea>
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Day 01 (Featured)</span>
+            <input id="sf-day1" type="text" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Day 02 (Featured)</span>
+            <input id="sf-day2" type="text" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md uppercase tracking-widest">Film Stock</span>
+            <input id="sf-film" type="text" placeholder="Kodak Portra 400" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+          </label>
+        </div>
+        <div class="pt-md flex items-center gap-md">
+          <button type="submit" class="bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save Story</button>
+          <button id="story-form-cancel" type="button" class="bg-surface text-on-surface px-lg py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-mat">Cancel</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-12 border-t border-outline pt-xl flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h3 class="font-headline text-headline-md uppercase text-on-surface">Story Collage Sequence (<span id="sf-collage-count">0</span> Photos)</h3>
+            <p class="font-body text-body-md text-on-surface-muted">Add 15+ borderless images (full-width or side-by-side attached) for the vertical couple story collage.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button id="sf-collage-add-lib" type="button" class="bg-surface text-on-surface px-md py-sm border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">+ Add From Library</button>
+            <label class="cursor-pointer bg-primary text-on-primary px-md py-sm border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">
+              <span>+ Upload Multiple Photos</span>
+              <input id="sf-collage-upload" type="file" accept="image/*" multiple class="sr-only">
+            </label>
+          </div>
+        </div>
+        <div id="sf-collage-list" class="grid grid-cols-1 md:grid-cols-2 gap-md"></div>
+      </div>
+    </form>
+  </div>
+
+  <!-- HIGHLIGHT EDITOR MODAL -->
+  <div id="hl-modal" hidden role="dialog" aria-modal="true" aria-label="Edit highlight" class="fixed inset-0 z-40 bg-surface p-lg md:p-2xl flex flex-col gap-lg overflow-y-auto border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md">
+      <h2 id="hl-modal-heading" class="font-headline text-headline-lg uppercase text-on-surface">Edit Highlight</h2>
+      <button id="hl-modal-close" type="button" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </div>
+
+    <form id="hl-form" class="grid grid-cols-1 lg:grid-cols-12 gap-xl max-w-5xl">
+      <div class="lg:col-span-4 bg-surface-mat p-lg border border-outline flex flex-col items-center gap-md">
+        <img id="hl-form-cover" src="" alt="" class="w-28 h-28 object-cover border border-outline" style="border-radius:9999px;">
+        <button id="hl-choose-cover" type="button" class="w-full bg-surface text-on-surface py-sm px-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">Change Circle Cover</button>
+        <label class="w-full flex flex-col gap-xs pt-sm">
+          <span class="font-label text-label-md uppercase tracking-widest">Highlight Name</span>
+          <input id="hl-form-title" type="text" required placeholder="e.g. Haldi" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+        </label>
+        <div class="w-full pt-md flex gap-sm">
+          <button type="submit" class="flex-1 bg-primary text-on-primary py-md px-lg border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save</button>
+          <button id="hl-form-cancel" type="button" class="bg-surface text-on-surface py-md px-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-surface-container">Cancel</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 flex flex-col gap-md">
+        <div class="flex flex-wrap items-center justify-between gap-md border-b border-outline pb-sm">
+          <span class="font-headline text-headline-md uppercase text-on-surface">Slides in This Highlight (<span id="hl-slides-count">0</span>)</span>
+          <div class="flex flex-wrap gap-sm">
+            <button id="hl-add-slide-lib" type="button" class="bg-surface text-on-surface px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-primary hover:text-on-primary">+ Add From Library</button>
+            <label class="cursor-pointer bg-primary text-on-primary px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">
+              <span>+ Upload Slides</span>
+              <input id="hl-upload-slides" type="file" accept="image/*" multiple class="sr-only">
+            </label>
+          </div>
+        </div>
+        <div id="hl-slides-list" class="flex flex-col gap-sm"></div>
+      </div>
+    </form>
+  </div>
+
+  <!-- TOAST -->
+  <div id="admin-toast" hidden class="fixed bottom-lg right-lg z-50 bg-primary text-on-primary px-lg py-md border border-outline-strong font-mono text-mono-sm uppercase tracking-wider">Saved to Studio Archive</div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/admin.js"></script>
+</body>
+</html>

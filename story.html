@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Story — AZIT MANIKPURI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="stories" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main Story Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-2xl flex flex-col gap-2xl">
+
+        <div class="flex items-center justify-between border-b border-outline pb-md gap-md">
+          <a href="stories.html" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface uppercase">← All Stories</a>
+          <span id="story-meta-top" class="font-mono text-mono-sm text-on-surface-muted uppercase"></span>
+        </div>
+
+        <header class="flex flex-col gap-md border-b border-outline pb-xl max-w-3xl">
+          <span id="story-location" class="font-mono text-mono-sm text-accent uppercase tracking-wider"></span>
+          <h1 id="story-title" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance"></h1>
+          <p id="story-essay" class="font-body text-body-lg text-on-surface text-pretty max-w-prose"></p>
+          <div id="story-notes-row" class="flex flex-wrap gap-xl pt-sm border-t border-dotted border-outline"></div>
+        </header>
+
+        <section id="story-collage" aria-label="Couple story photo collage" class="flex flex-col gap-0"></section>
+
+        <section class="border-t border-outline pt-2xl flex flex-col gap-xl">
+          <div class="bg-surface-mat border border-outline p-xl flex flex-col md:flex-row md:items-center justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-sm text-accent uppercase">2026 — 2027 Commissions</span>
+              <h2 class="font-headline text-headline-md uppercase text-on-surface">Planning a similar celebration?</h2>
+            </div>
+            <a id="story-enquire-btn" href="enquire.html" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent transition-colors duration-state-change shrink-0">
+              <span>Request Similar Coverage</span>
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="flex items-center justify-between gap-md pt-md border-t border-dotted border-outline">
+            <a id="prev-story-link" href="stories.html" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface uppercase">← Previous Story</a>
+            <a id="next-story-link" href="stories.html" class="font-mono text-mono-sm text-on-surface-muted hover:text-on-surface uppercase">Next Story →</a>
+          </div>
+        </section>
+
+      </main>
+
+      <div data-layout="footer"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Collage Photos -->
+  <div id="collage-lightbox" hidden role="dialog" aria-modal="true" aria-label="Frame inspection" class="fixed inset-0 z-50 bg-surface p-lg md:p-2xl flex flex-col justify-between border border-outline-strong">
+    <div class="flex items-center justify-between border-b border-outline pb-md gap-md">
+      <div class="flex flex-col gap-xs min-w-0">
+        <span id="lb-meta" class="font-mono text-mono-sm text-on-surface-muted uppercase"></span>
+        <h2 id="lb-caption" class="font-headline text-headline-md uppercase text-on-surface truncate"></h2>
+      </div>
+      <div class="flex items-center gap-sm shrink-0">
+        <button id="lb-prev" type="button" aria-label="Previous photo" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md">arrow_back</span></button>
+        <button id="lb-next" type="button" aria-label="Next photo" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md">arrow_forward</span></button>
+        <button id="lb-close" type="button" aria-label="Close" class="inline-flex items-center justify-center w-11 h-11 bg-surface text-on-surface border border-outline-strong hover:bg-primary hover:text-on-primary transition-colors duration-state-change"><span class="material-symbols-outlined text-title-md">close</span></button>
+      </div>
+    </div>
+    <div id="lb-stage" class="flex-1 flex items-center justify-center py-lg overflow-hidden">
+      <div class="max-h-full flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="max-h-[75vh] w-auto object-contain">
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/story.js"></script>
+</body>
+</html>

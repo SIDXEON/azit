@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZIT MANIKPURI — Indian Wedding Photography</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/motion.js" defer></script>
+</head>
+<body data-page="home" class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <div data-layout="nav"></div>
+
+    <!-- Main Exhibition Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <main class="flex-1 px-lg py-xl md:px-2xl md:py-2xl flex flex-col gap-3xl">
+
+        <!-- Clean Systematic Editorial Intro -->
+        <header class="flex flex-col gap-md border-b border-outline pb-2xl max-w-3xl">
+          <div class="flex items-center justify-between gap-md">
+            <span id="home-eyebrow" class="font-mono text-mono-sm text-accent uppercase tracking-wider">Mumbai &amp; Jaipur — Season 2026–2027</span>
+          </div>
+          <h1 id="home-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-on-surface text-balance">Sacred Light &amp; Rituals</h1>
+          <p id="home-subtitle" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">Documentary Indian wedding photography on medium-format film and digital across Udaipur, Jaipur, Goa, and Mumbai—honouring unposed haldi mornings, heritage havelis, and quiet pheras.</p>
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <a href="stories.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-sm bg-primary text-on-primary px-xl py-md rounded-none border border-outline-strong font-label text-label-md uppercase tracking-widest transition-colors duration-state-change hover:bg-accent hover:border-accent">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <span id="home-btn1" data-design-text-token="label-md">View Stories</span>
+            </a>
+            <a href="gallery.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center bg-surface text-on-surface px-xl py-md rounded-none border border-outline-strong font-label text-label-md uppercase tracking-widest transition-colors duration-state-change hover:bg-surface-mat">
+              <span id="home-btn2" data-design-text-token="label-md">Explore Gallery</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Lead Full-Width Story Plate (6-Image Auto-Crossfading Slideshow) -->
+        <section aria-label="Featured wedding">
+          <div id="home-hero-slideshow" class="group relative">
+            <a id="home-hero-link" href="story.html?story=aarav-meera" class="block">
+              <div id="home-hero-stage" class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container">
+                <img id="home-hero-img" src="assets/images/courtyard-walk.png" alt="Bride and groom walking hand-in-hand through a sunlit sandstone courtyard in Udaipur" class="absolute inset-0 w-full h-full object-cover object-[50%_28%] transition-opacity duration-[1100ms] ease-out opacity-100 z-[2]">
+                <img id="home-hero-img-next" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-[50%_28%] transition-opacity duration-[1100ms] ease-out opacity-0 z-[1]">
+              </div>
+              <div class="pt-md flex items-baseline justify-between gap-md">
+                <h2 id="home-hero-title" class="font-headline text-headline-md uppercase tracking-wide text-on-surface group-hover:text-accent transition-colors duration-state-change" data-design-text-token="headline-md">Aarav &amp; Meera</h2>
+                <p id="home-hero-meta" class="font-mono text-mono-sm text-on-surface-muted uppercase shrink-0" data-design-text-token="mono-sm">01 / Udaipur</p>
+              </div>
+            </a>
+
+            <button id="hero-prev" type="button" aria-label="Previous featured photograph" class="hidden md:inline-flex items-center justify-center w-10 h-10 bg-surface/85 text-on-surface border border-outline hover:border-outline-strong hover:bg-surface absolute left-md top-[42%] -translate-y-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            </button>
+            <button id="hero-next" type="button" aria-label="Next featured photograph" class="hidden md:inline-flex items-center justify-center w-10 h-10 bg-surface/85 text-on-surface border border-outline hover:border-outline-strong hover:bg-surface absolute right-md top-[42%] -translate-y-1/2 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </button>
+            <div id="hero-dots" class="flex items-center gap-1.5 pt-sm" aria-label="Slide indicators"></div>
+          </div>
+        </section>
+
+        <!-- Curated 2-Column Editorial Highlights (Zero Repetition) -->
+        <section aria-label="Studio highlights" class="grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-2xl items-start">
+          <a href="gallery.html" class="group flex flex-col gap-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+              <img src="assets/images/varmala-haldi.png" alt="Fresh mogra and marigold varmala garlands beside handwritten ceremony notes" class="w-full h-full object-cover transition-transform duration-plate-hover ease-plate-hover group-hover:scale-[1.015]">
+            </div>
+            <div class="pt-xs flex items-baseline justify-between gap-md">
+              <span class="font-headline text-headline-md uppercase tracking-wide text-on-surface group-hover:text-accent transition-colors duration-state-change">Rituals &amp; Details</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase shrink-0">Gallery →</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">Fresh mogra garlands, haldi brassware, and quiet ceremonial textures preserved on 120mm film.</p>
+          </a>
+
+          <a href="about.html" class="group flex flex-col gap-sm">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-surface-container">
+              <img src="assets/images/studio-portrait.png" alt="Azit Manikpuri holding a medium-format film camera in the studio" class="w-full h-full object-cover object-top transition-transform duration-plate-hover ease-plate-hover group-hover:scale-[1.015]">
+            </div>
+            <div class="pt-xs flex items-baseline justify-between gap-md">
+              <span class="font-headline text-headline-md uppercase tracking-wide text-on-surface group-hover:text-accent transition-colors duration-state-change">The Studio</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted uppercase shrink-0">About →</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">Architectural observation, unposed storytelling, and eighteen wedding commissions each year.</p>
+          </a>
+        </section>
+
+        <!-- Systematic 2-Column Editorial Index (Recent Stories + 2026-27 Calendar) -->
+        <section aria-label="Stories index and availability" class="border-t border-outline pt-2xl grid grid-cols-1 md:grid-cols-2 gap-2xl items-start">
+
+          <!-- Left: Recent Wedding Stories -->
+          <div class="flex flex-col gap-md">
+            <div class="flex items-baseline justify-between pb-xs">
+              <h2 class="font-headline text-headline-md uppercase tracking-wide text-on-surface">Recent Stories</h2>
+              <a href="stories.html" class="font-mono text-mono-sm text-accent uppercase hover:underline underline-offset-4">All Stories →</a>
+            </div>
+            <div id="home-recent-stories" class="flex flex-col border-t border-outline">
+              <a href="story.html?story=aarav-meera" class="flex items-baseline justify-between py-sm border-b border-dotted border-outline hover:text-accent transition-colors duration-state-change">
+                <span class="font-body text-body-md text-on-surface">01 / Aarav &amp; Meera — Udaipur</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">64 Photos</span>
+              </a>
+              <a href="story.html?story=tara-siddharth" class="flex items-baseline justify-between py-sm border-b border-dotted border-outline hover:text-accent transition-colors duration-state-change">
+                <span class="font-body text-body-md text-on-surface">02 / Tara &amp; Siddharth — Mumbai</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">58 Photos</span>
+              </a>
+              <a href="story.html?story=kavya-rohan" class="flex items-baseline justify-between py-sm border-b border-dotted border-outline hover:text-accent transition-colors duration-state-change">
+                <span class="font-body text-body-md text-on-surface">03 / Kavya &amp; Rohan — Jaipur</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted uppercase">72 Photos</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: 2026-27 Calendar -->
+          <div class="flex flex-col gap-md">
+            <div class="flex items-baseline justify-between pb-xs">
+              <h2 class="font-headline text-headline-md uppercase tracking-wide text-on-surface">2026 — 2027 Calendar</h2>
+              <a href="enquire.html" class="font-mono text-mono-sm text-accent uppercase hover:underline underline-offset-4">Enquire →</a>
+            </div>
+            <div id="home-calendar-list" class="flex flex-col border-t border-outline">
+              <a href="enquire.html" class="azit-cal-row">
+                <span class="font-body text-body-md text-on-surface">Nov — Dec 2026 (Udaipur)</span>
+                <span class="azit-cal-badge">Booked</span>
+              </a>
+              <a href="enquire.html" class="azit-cal-row">
+                <span class="font-body text-body-md text-on-surface">Jan — Feb 2027 (Jaipur &amp; Goa)</span>
+                <span class="azit-cal-badge">Booked</span>
+              </a>
+              <a href="enquire.html" class="azit-cal-row">
+                <span class="font-body text-body-md text-on-surface">Mar — May 2027 (Mumbai)</span>
+                <span class="azit-cal-badge is-highlight">Available</span>
+              </a>
+              <a href="enquire.html" class="azit-cal-row">
+                <span class="font-body text-body-md text-on-surface">Oct — Dec 2027 Season</span>
+                <span class="azit-cal-badge is-highlight">Available</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+
+      <div data-layout="footer"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

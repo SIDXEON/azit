@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZIT MANIKPURI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      overflow: hidden;
+      font-family: "Lato", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-Viewport 5x3 Seamless Tile Grid (3x3 on Mobile) */
+    .nv-cover {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #211710;
+    }
+
+    .nv-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .nv-grid {
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+    }
+
+    .nv-tile {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #16100c;
+    }
+
+    /* Hide outer 6 tiles on mobile so 3x3 stays perfectly balanced around center */
+    .nv-tile.nv-desktop-only {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nv-tile.nv-desktop-only {
+        display: block;
+      }
+    }
+
+    .nv-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      opacity: 0;
+      transition: opacity 700ms cubic-bezier(0.33, 0, 0.2, 1);
+    }
+
+    .nv-tile img.is-loaded {
+      opacity: 1;
+    }
+
+    /* Warm Espresso Scrim Overlay */
+    .nv-scrim {
+      position: absolute;
+      inset: 0;
+      background-color: rgb(33, 23, 16);
+      opacity: 0.32;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Pure Solid Black Center Tile */
+    .nv-tile-center {
+      position: relative;
+      z-index: 5;
+      background-color: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* Centered Logo + Wordmark */
+    .nv-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+
+    .nv-monogram {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1;
+      color: #ffffff;
+      font-weight: 400;
+    }
+
+    .nv-wordmark {
+      font-family: "Lato", sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      white-space: nowrap;
+    }
+
+    /* Exact Outline "ENTER" CTA */
+    .nv-cta-wrap {
+      display: inline-block;
+      margin-top: 26px;
+    }
+
+    .nv-enter-btn {
+      display: block;
+      border: 2px solid #ffffff;
+      border-radius: 0;
+      background-color: transparent;
+      color: #ffffff;
+      font-family: "Lato", sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      font-style: normal;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      line-height: 1em;
+      padding: 1em 1.14em 1em 1.44em;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .nv-enter-btn:hover,
+    .nv-enter-btn:focus-visible {
+      background-color: #ffffff;
+      color: #000000;
+      outline: none;
+    }
+
+    .nv-enter-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Silent Camera Shutter Curtain on Click */
+    #shutter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .shutter-blade {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50.5vh;
+      background-color: #161412;
+      will-change: transform;
+    }
+
+    .shutter-blade-top {
+      top: 0;
+      transform: translateY(-102%);
+    }
+
+    .shutter-blade-bottom {
+      bottom: 0;
+      transform: translateY(102%);
+    }
+
+    #shutter-overlay.is-snapping .shutter-blade-top {
+      animation: bladeTopClose 170ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    #shutter-overlay.is-snapping .shutter-blade-bottom {
+      animation: bladeBottomClose 170ms cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    @keyframes bladeTopClose {
+      0% { transform: translateY(-102%); }
+      100% { transform: translateY(0%); }
+    }
+
+    @keyframes bladeBottomClose {
+      0% { transform: translateY(102%); }
+      100% { transform: translateY(0%); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="nv-cover">
+    <div id="nv-grid" class="nv-grid">
+      <!-- Row 1 -->
+      <div class="nv-tile nv-desktop-only"><img src="assets/images/courtyard-walk.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/sacred-pheras.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/bridal-jharokha.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/sangeet-diyas.png" alt=""></div>
+      <div class="nv-tile nv-desktop-only"><img src="assets/images/sacred-pheras.png" alt=""></div>
+
+      <!-- Row 2 -->
+      <div class="nv-tile nv-desktop-only"><img src="assets/images/baraat-vidai.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/sangeet-diyas.png" alt=""></div>
+
+      <!-- Exact Center Solid Black Tile -->
+      <div class="nv-tile-center">
+        <div class="nv-logo">
+          <span class="nv-monogram">Azit</span>
+          <span class="nv-wordmark">AZIT MANIKPURI</span>
+        </div>
+        <div class="nv-cta-wrap">
+          <button id="enter-trigger" type="button" class="nv-enter-btn">enter</button>
+        </div>
+      </div>
+
+      <div class="nv-tile"><img src="assets/images/varmala-haldi.png" alt=""></div>
+      <div class="nv-tile nv-desktop-only"><img src="assets/images/coastal-terrace.png" alt=""></div>
+
+      <!-- Row 3 -->
+      <div class="nv-tile nv-desktop-only"><img src="assets/images/courtyard-walk.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/sangeet-diyas.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/baraat-vidai.png" alt=""></div>
+      <div class="nv-tile"><img src="assets/images/coastal-terrace.png" alt=""></div>
+      <div class="nv-tile nv-desktop-only"><img src="assets/images/sacred-pheras.png" alt=""></div>
+    </div>
+
+    <div class="nv-scrim" aria-hidden="true"></div>
+  </main>
+
+  <div id="shutter-overlay" aria-hidden="true">
+    <div class="shutter-blade shutter-blade-top"></div>
+    <div class="shutter-blade shutter-blade-bottom"></div>
+  </div>
+
+  <script>
+    (function () {
+      var imgs = document.querySelectorAll('.nv-tile img');
+      imgs.forEach(function (img) {
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.add('is-loaded');
+        } else {
+          img.addEventListener('load', function () {
+            img.classList.add('is-loaded');
+          }, { once: true });
+        }
+      });
+
+      var triggered = false;
+      var overlay = document.getElementById('shutter-overlay');
+      var enterBtn = document.getElementById('enter-trigger');
+
+      function triggerEnter() {
+        if (triggered) return;
+        triggered = true;
+        overlay.classList.add('is-snapping');
+        try {
+          sessionStorage.setItem('azit_shutter_open', '1');
+        } catch (e) {}
+        setTimeout(function () {
+          window.location.href = 'home.html';
+        }, 200);
+      }
+
+      enterBtn.addEventListener('click', triggerEnter);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerEnter();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
