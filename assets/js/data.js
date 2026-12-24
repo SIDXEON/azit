@@ -471,6 +471,10 @@
         essay: 'Aarav and Meera first met at a monsoon architecture lecture in Mumbai, bonding over old courtyard sketches and shared filter coffee after the rain. For their three-day Udaipur wedding, we chose to portray them without staging a single pose—capturing the unhurried haldi morning with brass urulis and marigold petals, Meera’s quiet calm by the jharokha window, and the warmth between them as sunset pheras unfolded beside Lake Pichola on medium-format film.',
         day1: 'Haldi morning & Mehendi courtyard',
         day2: 'Sangeet, Baraat & Sunset Pheras',
+        days: [
+          { label: 'Day 01', text: 'Haldi morning & Mehendi courtyard' },
+          { label: 'Day 02', text: 'Sangeet, Baraat & Sunset Pheras' }
+        ],
         filmStock: 'Kodak Portra 400 / Ilford HP5',
         image: 'assets/images/courtyard-walk.png',
         alt: 'Aarav and Meera walking through Udaipur courtyard',
@@ -772,6 +776,24 @@
     try { global.localStorage.removeItem(ANALYTICS_KEY); } catch (e) {}
   }
 
+  function getStoryDays(story) {
+    if (!story) return [];
+    if (Array.isArray(story.days)) {
+      return story.days
+        .map(function (d, idx) {
+          var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+          var label = (d && d.label !== undefined ? String(d.label) : '').trim() || ('Day ' + num);
+          var text = (d && d.text !== undefined ? String(d.text) : '').trim();
+          return { label: label, text: text };
+        })
+        .filter(function (d) { return d.text.length > 0; });
+    }
+    var legacy = [];
+    if (story.day1 && String(story.day1).trim()) legacy.push({ label: 'Day 01', text: String(story.day1).trim() });
+    if (story.day2 && String(story.day2).trim()) legacy.push({ label: 'Day 02', text: String(story.day2).trim() });
+    return legacy;
+  }
+
   var api = {
     STORAGE_KEY: STORAGE_KEY,
     MEDIA_LIBRARY: STUDIO_MEDIA_LIBRARY,
@@ -780,6 +802,7 @@
     saveData: saveStudioData,
     resetData: resetStudioData,
     resolveAssetPath: resolveAssetPath,
+    getStoryDays: getStoryDays,
     getAnalytics: getAnalytics,
     trackPageView: trackPageView,
     trackStoryView: trackStoryView,

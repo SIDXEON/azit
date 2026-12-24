@@ -530,7 +530,49 @@
   // TAB 4: STORIES
   var storyModal = document.getElementById('story-modal');
   var storyForm = document.getElementById('story-form');
-  var editingStoryIndex = -1, pendingStoryImage = '', pendingStoryCollage = [];
+  var editingStoryIndex = -1, pendingStoryImage = '', pendingStoryCollage = [], pendingStoryDays = [];
+
+  function renderStoryDaysEditor() {
+    var list = document.getElementById('sf-days-list');
+    var countEl = document.getElementById('sf-days-count');
+    if (countEl) countEl.textContent = pendingStoryDays.length;
+    if (!list) return;
+    list.innerHTML = '';
+    if (!pendingStoryDays.length) {
+      list.innerHTML = '<p class="font-body text-body-md text-on-surface-muted">No days added. Click + Add Day to add Day 01, Day 02, etc.</p>';
+      return;
+    }
+    pendingStoryDays.forEach(function (d, idx) {
+      var row = document.createElement('div');
+      row.className = 'bg-surface border border-outline p-sm grid grid-cols-1 sm:grid-cols-12 gap-sm items-center';
+      row.innerHTML =
+        '<input type="text" data-day-label="' + idx + '" value="' + esc(d.label || '') + '" placeholder="Day ' + pad2(idx + 1) + '" class="sm:col-span-3 bg-surface border border-outline-strong px-sm py-xs font-mono text-mono-sm focus:border-accent focus:ring-0">' +
+        '<input type="text" data-day-text="' + idx + '" value="' + esc(d.text || '') + '" placeholder="e.g. Haldi morning &amp; Mehendi courtyard" class="sm:col-span-7 bg-surface border border-outline-strong px-sm py-xs font-body text-body-md focus:border-accent focus:ring-0">' +
+        '<button type="button" data-day-del="' + idx + '" class="sm:col-span-2 text-error border border-error px-sm py-xs font-mono text-[11px] uppercase hover:bg-error hover:text-on-error">Remove</button>';
+      list.appendChild(row);
+    });
+    list.querySelectorAll('[data-day-label]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        pendingStoryDays[parseInt(inp.getAttribute('data-day-label'), 10)].label = inp.value;
+      });
+    });
+    list.querySelectorAll('[data-day-text]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        pendingStoryDays[parseInt(inp.getAttribute('data-day-text'), 10)].text = inp.value;
+      });
+    });
+    list.querySelectorAll('[data-day-del]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pendingStoryDays.splice(parseInt(btn.getAttribute('data-day-del'), 10), 1);
+        renderStoryDaysEditor();
+      });
+    });
+  }
+
+  document.getElementById('sf-add-day-btn').addEventListener('click', function () {
+    pendingStoryDays.push({ label: 'Day ' + pad2(pendingStoryDays.length + 1), text: '' });
+    renderStoryDaysEditor();
+  });
 
   function renderStoryCollageEditor() {
     var list = document.getElementById('sf-collage-list');
@@ -658,11 +700,13 @@
     var isNew = idx < 0;
     document.getElementById('story-modal-heading').textContent = isNew ? 'Add New Story' : 'Edit Story';
     var st = isNew
-      ? { id: 'story-' + Date.now(), featured: false, couple: '', city: '', date: '', location: '', platesCount: '64 Photos', summary: '', essay: '', day1: '', day2: '', filmStock: 'Kodak Portra 400', image: 'assets/images/courtyard-walk.png', collage: [] }
+      ? { id: 'story-' + Date.now(), featured: false, couple: '', city: '', date: '', location: '', platesCount: '64 Photos', summary: '', essay: '', days: [], day1: '', day2: '', filmStock: 'Kodak Portra 400', image: 'assets/images/courtyard-walk.png', collage: [] }
       : data.stories[idx];
     pendingStoryImage = st.image;
     pendingStoryCollage = Array.isArray(st.collage) ? JSON.parse(JSON.stringify(st.collage)) : [];
+    pendingStoryDays = JSON.parse(JSON.stringify(studioApi.getStoryDays(st)));
     renderStoryCollageEditor();
+    renderStoryDaysEditor();
     document.getElementById('story-form-preview').src = studioApi.resolveAssetPath(pendingStoryImage);
     document.getElementById('sf-featured').checked = !!st.featured;
     document.getElementById('sf-couple').value = st.couple;
@@ -672,8 +716,6 @@
     document.getElementById('sf-plates').value = st.platesCount;
     document.getElementById('sf-summary').value = st.summary;
     document.getElementById('sf-essay').value = st.essay;
-    document.getElementById('sf-day1').value = st.day1 || '';
-    document.getElementById('sf-day2').value = st.day2 || '';
     document.getElementById('sf-film').value = st.filmStock || '';
     storyModal.removeAttribute('hidden');
   }
@@ -695,6 +737,14 @@
     var loc = document.getElementById('sf-location').value.trim();
     var plates = document.getElementById('sf-plates').value.trim();
     var couple = document.getElementById('sf-couple').value.trim();
+    var cleanDays = pendingStoryDays
+      .map(function (d, i) {
+        return {
+          label: (d.label || '').trim() || ('Day ' + pad2(i + 1)),
+          text: (d.text || '').trim()
+        };
+      })
+      .filter(function (d) { return d.text.length > 0; });
     var item = {
       id: editingStoryIndex >= 0 ? data.stories[editingStoryIndex].id : couple.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now(),
       featured: isFeatured,
@@ -706,8 +756,9 @@
       meta: (date + ' / ' + loc + ' / ' + plates).toUpperCase(),
       summary: document.getElementById('sf-summary').value.trim(),
       essay: document.getElementById('sf-essay').value.trim(),
-      day1: document.getElementById('sf-day1').value.trim(),
-      day2: document.getElementById('sf-day2').value.trim(),
+      days: cleanDays,
+      day1: cleanDays[0] ? cleanDays[0].text : '',
+      day2: cleanDays[1] ? cleanDays[1].text : '',
       filmStock: document.getElementById('sf-film').value.trim(),
       image: pendingStoryImage,
       alt: couple,

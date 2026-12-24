@@ -30,9 +30,11 @@
   if (featuredSection && featuredStory) {
     var featImg = studioApi.resolveAssetPath(featuredStory.image);
     var detailsHtml = '';
-    if (featuredStory.day1) detailsHtml += '<div class="flex items-baseline justify-between py-sm border-b border-dotted border-outline"><span class="font-label text-label-md uppercase tracking-wider text-on-surface-muted">Day 01</span><span class="font-body text-body-md text-on-surface">' + studioApi.escapeHtml(featuredStory.day1) + '</span></div>';
-    if (featuredStory.day2) detailsHtml += '<div class="flex items-baseline justify-between py-sm border-b border-dotted border-outline"><span class="font-label text-label-md uppercase tracking-wider text-on-surface-muted">Day 02</span><span class="font-body text-body-md text-on-surface">' + studioApi.escapeHtml(featuredStory.day2) + '</span></div>';
-    if (featuredStory.filmStock) detailsHtml += '<div class="flex items-baseline justify-between py-sm border-b border-dotted border-outline"><span class="font-label text-label-md uppercase tracking-wider text-on-surface-muted">Film Stock</span><span class="font-mono text-mono-sm text-on-surface">' + studioApi.escapeHtml(featuredStory.filmStock) + '</span></div>';
+    var storyDays = studioApi.getStoryDays(featuredStory);
+    storyDays.forEach(function (d) {
+      detailsHtml += '<div class="flex items-baseline justify-between gap-md py-sm border-b border-dotted border-outline"><span class="font-label text-label-md uppercase tracking-wider text-on-surface-muted shrink-0">' + studioApi.escapeHtml(d.label) + '</span><span class="font-body text-body-md text-on-surface text-right">' + studioApi.escapeHtml(d.text) + '</span></div>';
+    });
+    if (featuredStory.filmStock) detailsHtml += '<div class="flex items-baseline justify-between gap-md py-sm border-b border-dotted border-outline"><span class="font-label text-label-md uppercase tracking-wider text-on-surface-muted shrink-0">Film Stock</span><span class="font-mono text-mono-sm text-on-surface text-right">' + studioApi.escapeHtml(featuredStory.filmStock) + '</span></div>';
 
     featuredSection.innerHTML =
       '<div class="lg:col-span-6 bg-surface-mat p-lg pb-xl border border-outline rounded-none flex flex-col gap-md">' +

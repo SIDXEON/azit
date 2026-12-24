@@ -543,19 +543,17 @@
           <span class="font-label text-label-md uppercase tracking-widest">Couple Story (How They Met &amp; Portrayal)</span>
           <textarea id="sf-essay" rows="4" required class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0"></textarea>
         </label>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
-          <label class="flex flex-col gap-xs">
-            <span class="font-label text-label-md uppercase tracking-widest">Day 01 (Featured)</span>
-            <input id="sf-day1" type="text" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
-          </label>
-          <label class="flex flex-col gap-xs">
-            <span class="font-label text-label-md uppercase tracking-widest">Day 02 (Featured)</span>
-            <input id="sf-day2" type="text" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
-          </label>
-          <label class="flex flex-col gap-xs">
-            <span class="font-label text-label-md uppercase tracking-widest">Film Stock</span>
-            <input id="sf-film" type="text" placeholder="Kodak Portra 400" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
-          </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md uppercase tracking-widest">Film Stock</span>
+          <input id="sf-film" type="text" placeholder="Kodak Portra 400" class="bg-surface border border-outline-strong px-md py-sm font-body text-body-md focus:border-accent focus:ring-0">
+        </label>
+        <div class="bg-surface-mat border border-outline p-md flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <span class="font-label text-label-md uppercase tracking-widest text-on-surface">Story Days (<span id="sf-days-count">0</span>)</span>
+            <button id="sf-add-day-btn" type="button" class="bg-primary text-on-primary px-md py-xs border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">+ Add Day</button>
+          </div>
+          <p class="font-mono text-[11px] text-on-surface-muted uppercase">Shown on featured story (e.g. Day 01, Day 02, Day 03)</p>
+          <div id="sf-days-list" class="flex flex-col gap-sm"></div>
         </div>
         <div class="pt-md flex items-center gap-md">
           <button type="submit" class="bg-primary text-on-primary px-xl py-md border border-outline-strong font-label text-label-md uppercase tracking-widest hover:bg-accent hover:border-accent">Save Story</button>
